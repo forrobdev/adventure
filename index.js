@@ -21,7 +21,7 @@ async function main() {
     
         const currentScene = story.scenes[currentSceneId];
 
-        storyTell(currentScene);
+        storyTell(currentScene, inventory);
 
         const answer = await askQuestion(rl, currentScene.choices.length);
 
@@ -35,14 +35,18 @@ async function main() {
         const selectedChoice = currentScene.choices[answer];
 
         if (selectedChoice.proba) {
+
             let proba = selectedChoice.proba
 
-            let random = Math.floor(Math.random() * 6) +1
-            if (random <= proba) {
-                await throwDice(proba, selectedChoice.text, true)
-            } else {
-                await throwDice(proba, selectedChoice.text, false)
+            if (selectedChoice.bonus) {
+                proba = selectedChoice.bonus.newProba
             }
+
+            let random = Math.floor(Math.random() * 6) + 1
+
+            let win = random <= proba
+
+            await throwDice(proba, selectedChoice.text, win)
 
             currentSceneId = win ? selectedChoice.goTo : selectedChoice.goToFail;
 

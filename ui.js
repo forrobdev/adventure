@@ -1,4 +1,4 @@
-function storyTell(story) {
+function storyTell(story, inventory) {
   console.clear();
   console.log("\n----------------------------------------");
   console.log(story.text);
@@ -6,17 +6,25 @@ function storyTell(story) {
 
   if (story.choices) {
 
-      let choices = story.choices
+    let choices = story.choices
 
-      for (let i = 0 ; i < choices.length ; i ++) {
+    for (let i = 0 ; i < choices.length ; i ++) {
 
-          if (choices[i].proba > 0) {
-              console.log(i+1 + ". " + choices[i].text + " \x1b[36m· " + choices[i].proba + "/6 de réussir\x1b[0m")
-          } else {
-              console.log(i+1 + ". " + choices[i].text)
-          }
-          
-      }
+        if (choices[i].bonus) {
+          inventory.forEach(element => {
+            if (element.id === choices[i].bonus.object) {
+              console.log(i+1 + ". " + choices[i].text + " \x1b[36m· \x1b[9m" + choices[i].proba + "/6\x1b[29m " + choices[i].bonus.newProba + "/6 de réussir grâce à votre \x1b[1m" + element.name + "\x1b[0m")
+            }
+          });
+        } else if (choices[i].proba > 0) {
+          console.log(i+1 + ". " + choices[i].text + " \x1b[36m· " + choices[i].proba + "/6 de réussir\x1b[0m")
+        } else if (choices[i].proba === 0) {
+          console.log(i+1 + ". " + choices[i].text + " \x1b[91m· 0/6 de réussir\x1b[0m")
+        } else {
+          console.log(i+1 + ". " + choices[i].text)
+        }
+        
+    }
   }
 }
 
@@ -44,7 +52,12 @@ async function throwDice(proba, choice, win) {
     console.clear();
     console.log("\n----------------------------------------\x1b[1m \x1b[96m");
     console.log(choice + "\x1b[0m")
-    console.log("Vous avez " + proba + " chance sur 6 de réussir cette action")
+    if (proba > 1) {
+      console.log("Vous avez " + proba + " chances sur 6 de réussir cette action")
+    } else {
+      console.log("Vous avez " + proba + " chance sur 6 de réussir cette action")
+    }
+    
 
     const interval = setInterval(() => {
       process.stdout.write("-");

@@ -43,7 +43,7 @@
       "choices": [
         {
           "text": "Suivre le singe dans la forêt sombre",
-          "proba": 3,
+          "proba": 6,
           "goTo": "monkey",
           "ifLose": "monkeyLose"
         },
