@@ -22,7 +22,7 @@
       ]
     },
     "beach2": {
-      "text": "Vous déambulezquit sur la plage à la recherche d'un indice sur ce qui vous a mené ici. Vos pas sont lourds et vous sentez votre vision se troubler à cause de la chaleur. Soudain vous apercevez au loin sur la plage un homme embarquant sur un bateau de pêcheur prêt à partir de l'île.\n\nVotre porte de sortie est tout proche, choissisez :",
+      "text": "Vous déambulez sur la plage à la recherche d'un indice sur ce qui vous a mené ici. Vos pas sont lourds et vous sentez votre vision se troubler à cause de la chaleur. Soudain vous apercevez au loin sur la plage un homme embarquant sur un bateau de pêcheur prêt à partir de l'île.\n\nVotre porte de sortie est tout proche, choissisez :",
       "img": "assets/images/beach2.jpg",
       "type": "normale",
       "choices": [
@@ -54,13 +54,17 @@
       ]
     },
     "monkey": {
-      "text": "SINGE SIINGE SINGE SINGE",
+      "text": "Vous avez rattrapé le singe, il s'est arrêté en plein milieu de la forêt devant une vieille cabane en bois qui semble avoir été construite par un humain il y a plusieurs années. Vous ouvrez le singe rentre par un trou dans la porte de la cabane. Vous décider de pousser la porte et de rentrer dedans. Vous apercevez devant vous une horde de singe qui semblent être très en colère de votre présence. Faites vite un choix, ils n'hesiteront pas à vous sauter dessus !",
       "img": "assets/images/monkey.jpg",
       "type": "normale",
       "choices": [
         {
-          "text": "Blabla",
-          "proba": 3,
+          "text": "Tenter de calmer les singes en chantant une chanson",
+          "proba": 1,
+          "bonus" : {
+            "object" : "ukulele",
+            "newProba" : "5"
+          },
           "goTo": "monkey",
           "ifLose": "monkeyLose"
         },

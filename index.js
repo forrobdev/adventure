@@ -2,10 +2,17 @@ const readline = require('node:readline/promises');
 const { stdin: input, stdout: output } = require('node:process');
 const { storyTell, askQuestion, throwDice } = require('./ui');
 const getStory = require('./getStory');
+const getInventory = require('./inventory');
 
 async function main() {
     const rl = readline.createInterface({ input, output });
+
+
+    const inventory = getInventory('./inventory.yaml');
+
     const story = getStory('./adventure.json');
+
+
 
     let currentSceneId = story.starting_scene;
 

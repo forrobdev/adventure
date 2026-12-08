@@ -71,10 +71,6 @@ async function throwDice(proba, choice, win) {
 
 }
 
-
-// throwDice(2, "Suivre le singe", false)
-
-
 module.exports = {
     storyTell,
     askQuestion,
