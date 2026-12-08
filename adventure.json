@@ -1,23 +1,72 @@
 {
-  "title": "La Grotte du Projet",
-  "starting_step": "entree_grotte",
+  "title": "L'île au trésor",
+  "starting_scene": "beach1",
   "scenes": {
-    "entree_grotte": {
-      "text": "Vous êtes devant l'entrée de la grotte, et vous entendez un bruit sourd au loin.",
-      "img": "assets/images/grotte.jpg",
+    "beach1": {
+      "text": "Le bruit des vagues vous réveille en sursaut. Vous reprenez vos esprits sur une plage de sable fin, alors que le soleil se lève au-dessus de l'océan. En vous redressant, vous réalisez que vous n'avez aucun souvenir de ce qui vous a mené ici, ni de la manière dont vous avez échoué sur cette île déserte. Le ventre noué par la faim et la gorge sèche de soif, vous scrutez les alentours.\n\nFace à vous, un immense volcan domine l'île, crachant une épaisse fumée noire. À votre droite, une forêt dense et sombre semble dissimuler bien des secrets, tandis que la plage autour de vous est jonché de débris rejetés par la marée.\nPerdu sur cette île, vous devez faire un choix :",
+      "img": "assets/images/beach.jpg",
       "type": "normale",
       "choices": [
         {
-          "text": "Entrer courageusement dans la grotte",
-          "type": "attack",
-          "poba": 5,
-          "goTo": "attaque_troll",
-          "ifLose" : "death"
-          
+          "text": "S'aventurer dans la forêt sombre",
+          "goTo": "forest1"
         },
         {
-          "text": "Faire demi-tour et retourner coder votre projet",
-          "goTo": "fin_abandon"
+          "text": "S'approcher du volcan",
+          "goTo": "volcano"
+        },
+        {
+          "text": "Rester sur la plage pour fouiller les environs",
+          "goTo": "beach2"
+        }
+      ]
+    },
+    "beach2": {
+      "text": "Vous déambulezquit sur la plage à la recherche d'un indice sur ce qui vous a mené ici. Vos pas sont lourds et vous sentez votre vision se troubler à cause de la chaleur. Soudain vous apercevez au loin sur la plage un homme embarquant sur un bateau de pêcheur prêt à partir de l'île.\n\nVotre porte de sortie est tout proche, choissisez :",
+      "img": "assets/images/beach2.jpg",
+      "type": "normale",
+      "choices": [
+        {
+          "text": "Courir pour attraper le bateau avant qu'il ne s'en aille",
+          "goTo": "boat"
+        },
+        {
+          "text": "Rebrousser chemin et se mettre à l'ombre",
+          "goTo": "forest1"
+        }
+      ]
+    },
+    "forest1": {
+      "text": "Vous arrivez à l'orée de la forêt et l'ombre des grands arbres vous rafraîchit aussitôt. Une légère brise vient effleurer votre joue droite.\n\nCet endroit semble immense et la végétation est si dense que vous ne parvenez pas à voir à plus de cinquante mètres.\n\nSoudain, vous sentez quelque chose vous toucher l'épaule. Vous vous retournez vivement, mais ne voyez rien. L'instant d'après, un nouvel effleurement vous fait sursauter : en levant les yeux, vous apercevez un singe suspendu d'un bras à une branche juste au-dessus de vous. Il vous dévisage, incline la tête d'un air curieux, comme s'il voyait un humain pour la première fois, puis s'enfonce dans les profondeurs de la forêt sombre. Il n'a pas l'air hostile.\n\nChoisissez :",
+      "img": "assets/images/forest.jpg",
+      "type": "normale",
+      "choices": [
+        {
+          "text": "Suivre le singe dans la forêt sombre",
+          "proba": 3,
+          "goTo": "monkey",
+          "ifLose": "monkeyLose"
+        },
+        {
+          "text": "Ne pas le suivre",
+          "goTo": "forest2"
+        }
+      ]
+    },
+    "monkey": {
+      "text": "SINGE SIINGE SINGE SINGE",
+      "img": "assets/images/monkey.jpg",
+      "type": "normale",
+      "choices": [
+        {
+          "text": "Blabla",
+          "proba": 3,
+          "goTo": "monkey",
+          "ifLose": "monkeyLose"
+        },
+        {
+          "text": "BNkshzoh",
+          "goTo": "forest2"
         }
       ]
     }
