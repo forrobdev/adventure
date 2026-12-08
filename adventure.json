@@ -53,6 +53,28 @@
         }
       ]
     },
+    "forest2": {
+      "text": "Vous êtes désormais au coeur de la forêt mais vous semblez perdu. Vous ne voyez plus la plage et vous commencez serieusement à avoir faim et soif. Soudain, alors que vous poussez une branche avec votre main vous apercevez un petit ruisseau. L'eau est claire et ne semble pas salée mais vous remarquez des moustiques et des araignées d'eau à sa surface. Vous mourrez de soif, choisissez :",
+      "img": "assets/images/forest2.jpg",
+      "type": "normale",
+      "choices": [
+        {
+          "text": "Boire l'eau de la rivière",
+          "proba": 3,
+          "goTo": "JSP",
+          "ifLose": "deadWater",
+          "stats": {
+            "win" : {
+              "thirst" : 100
+            }
+          }
+        },
+        {
+          "text": "Ne pas boire et continuer son chemin",
+          "goTo": "volcano"
+        }
+      ]
+    },
     "monkey": {
       "text": "Vous avez rattrapé le singe, il s'est arrêté en plein milieu de la forêt devant une vieille cabane en bois qui semble avoir été construite par un humain il y a plusieurs années. Vous ouvrez le singe rentre par un trou dans la porte de la cabane. Vous décider de pousser la porte et de rentrer dedans. Vous apercevez devant vous une horde de singe qui semblent être très en colère de votre présence. Faites vite un choix, ils n'hesiteront pas à vous sauter dessus !",
       "img": "assets/images/monkey.jpg",
@@ -65,11 +87,21 @@
             "object" : "ukulele",
             "newProba" : "5"
           },
-          "goTo": "monkey",
+          "goTo": "monkeydance",
           "ifLose": "monkeyLose"
         },
         {
-          "text": "BNkshzoh",
+          "text": "Se battre contre les singes",
+          "proba": 1,
+          "bonus" : {
+            "object" : "axe",
+            "newProba" : 4
+          },
+          "goTo": "monkeydead",
+          "ifLose": "monkeyLose"
+        },
+        {
+          "text": "Repartir en courant dans la forêt",
           "goTo": "forest2"
         }
       ]

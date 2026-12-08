@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<save>
+  <progress>0</progress>
+  <character>
+    <thirst>100</thirst>
+    <hunger>100</hunger>
+    <hot>0</hot>
+    <life>100</life>
+  </character>
+</save>
