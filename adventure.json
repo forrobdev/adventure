@@ -1,0 +1,25 @@
+{
+  "title": "La Grotte du Projet",
+  "starting_step": "entree_grotte",
+  "scenes": {
+    "entree_grotte": {
+      "text": "Vous êtes devant l'entrée de la grotte, et vous entendez un bruit sourd au loin.",
+      "img": "assets/images/grotte.jpg",
+      "type": "normale",
+      "choices": [
+        {
+          "text": "Entrer courageusement dans la grotte",
+          "type": "attack",
+          "poba": 5,
+          "goTo": "attaque_troll",
+          "ifLose" : "death"
+          
+        },
+        {
+          "text": "Faire demi-tour et retourner coder votre projet",
+          "goTo": "fin_abandon"
+        }
+      ]
+    }
+  }
+}
