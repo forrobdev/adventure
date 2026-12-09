@@ -1,6 +1,12 @@
 {
   "title": "L'île au trésor",
+  "description" : "Bienvenue dans cette aventure dont vous êtes le héros !",
+  "author" : "Robin DESPAQUIS",
   "starting_scene": "beach1",
+  "objects" : {
+    "ukulele" : "Ukulélé",
+    "axe" : "Hache"
+  },
   "scenes": {
     "beach1": {
       "text": "Le bruit des vagues vous réveille en sursaut. Vous reprenez vos esprits sur une plage de sable fin, alors que le soleil se lève au-dessus de l'océan. En vous redressant, vous réalisez que vous n'avez aucun souvenir de ce qui vous a mené ici, ni de la manière dont vous avez échoué sur cette île déserte. Le ventre noué par la faim et la gorge sèche de soif, vous scrutez les alentours.\n\nFace à vous, un immense volcan domine l'île, crachant une épaisse fumée noire. À votre droite, une forêt dense et sombre semble dissimuler bien des secrets, tandis que la plage autour de vous est jonché de débris rejetés par la marée.\nPerdu sur cette île, vous devez faire un choix :",
@@ -22,8 +28,24 @@
       ]
     },
     "beach2": {
-      "text": "Vous déambulez sur la plage à la recherche d'un indice sur ce qui vous a mené ici. Vos pas sont lourds et vous sentez votre vision se troubler à cause de la chaleur. Soudain vous apercevez au loin sur la plage un homme embarquant sur un bateau de pêcheur prêt à partir de l'île.\n\nVotre porte de sortie est tout proche, choissisez :",
+      "text": "Vous déambulez sur la plage à la recherche d'un indice sur ce qui vous a mené ici. Soudain vous sentez quelque chose sous votre pied. Vous baissez les yeux et vous appercevez le manche d'un ukulélé. Vous détérez le ukulélé et grattez les cordes. Dingue ! Il est accordé ! Cela pourrait vous être utile étant donné que vous n'avez rien pour vous divertir sur cette île, cependant il est plûtot lourd et vous encombrera si vous avez besoin de faire des grands mouvements. Choisissez :",
       "img": "assets/images/beach2.jpg",
+      "type": "normale",
+      "choices": [
+        {
+          "text": "Prendre le ukulélé",
+          "goTo": "beach3",
+          "inventory" : "ukulele"
+        },
+        {
+          "text": "Reposer le ukulélé",
+          "goTo": "beach3"
+        }
+      ]
+    },
+    "beach3": {
+      "text": "Vous continuez votre chemin sur cette plage qui s'étend à perte de vue. Vos pas sont lourds et vous sentez votre vision se troubler à cause de la chaleur. Soudain vous apercevez au loin sur la plage un homme embarquant sur un bateau de pêcheur prêt à partir de l'île.\n\nVotre porte de sortie est tout proche, choissisez :",
+      "img": "assets/images/beach3.jpg",
       "type": "normale",
       "choices": [
         {
